@@ -2,7 +2,6 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Беганутые"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0e1522">
 <title>Аномальная зона — игра Беганутых</title>
-<meta name="claude:search" content="Мобильная аркадная игра-бегалка в стиле South Park про Беганутых: три героя бегут по парку, прыгают через препятствия, собирают кофе, аномальные зоны, звуки, музыка, голоса героев.">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;background:#0b0d12;overflow:hidden;font-family:"Arial Black",Impact,Arial,sans-serif;touch-action:manipulation}
@@ -258,7 +257,7 @@ function drawPlayer(){const s=st;const id=s.id;let f;
  const dx=PX-DW/2,dy=GY-DH-s.y+2;
  if(s.blink>0&&Math.floor(s.blink*12)%2===0)return;
  ctx.save();ctx.translate(0,0);
- ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(PX,GY+4,30*(1-s.y/260),6,0,0,7);ctx.fill();
+ ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(PX,GY+4,Math.max(4,30*(1-s.y/260)),6,0,0,7);ctx.fill();
  ctx.drawImage(IMG[id],f*CW,0,CW,CH,dx,dy,DW,DH);ctx.restore()}
 function update(dt){const s=st;
  if(s.frozen>0){s.frozen-=dt;s.cardT+=dt;const k=Math.min(1,s.cardT/.15);const g=$('sign').querySelector('.sg');if(g)g.style.transform=`scale(${.6+.4*k}) rotate(${Math.sin(s.cardT*40)*(s.cardT<.5?1.2:.3)}deg)`;if(s.frozen<=0){$('sign').style.display='none'}return}
