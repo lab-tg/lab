@@ -164,7 +164,7 @@ function musicTick(){if(!MUS.on||!AC||muted)return;const z=!!(st&&st.zone);const
 function musicStart(){const a=ac();if(!a)return;if(!MG){MG=a.createGain();MG.gain.value=.5;LP=a.createBiquadFilter();LP.type='lowpass';LP.frequency.value=16000;MG.connect(LP);LP.connect(a.destination)}MUS.on=true;MUS.step=0;MUS.next=a.currentTime+.1;if(!MUS.tid)MUS.tid=setInterval(musicTick,60)}
 function musicStop(){MUS.on=false}
 // ---- голоса героев
-const BUILD='v24';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
+const BUILD='v25';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
 const AUD=D.va;const VB={};let vdec=false;
 function b64buf(s){const bin=atob(s),n=bin.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=bin.charCodeAt(i);return u.buffer}
 const VP={};
@@ -200,10 +200,10 @@ function signHTML(strike){return `<svg viewBox="0 0 360 640" style="position:abs
  ${strike?'<path d="M40 460 L320 306" stroke="#0b0f1c" stroke-width="16" stroke-linecap="round"/><path d="M40 460 L320 306" stroke="#D62B3A" stroke-width="9" stroke-linecap="round"/>':''}</g></svg>`}
 function showCard(strike){$('sign').innerHTML=signHTML(strike);$('sign').style.display='block';st.frozen=1.15;st.cardT=0}
 // ---- препятствия
-const OD={ // w,h,vx,ix,iy
- tent:[92,84,0,12,10],bottle:[38,54,0,8,8],root:[78,42,0,8,8],poop:[42,41,0,8,8],
- squirrel:[84,37,0,8,8],wolf:[100,75,175,16,16],buggy:[112,86,200,12,10],skier:[58,94,95,14,8],
- fisherman:[56,100,0,12,12],log:[112,54,75,8,12],fish:[46,52,40,8,8]};
+const OD={ // w,h,vx,ix,iy  (рост героя 165 px = 1.78 м, масштаб около 93 px на метр)
+ tent:[104,95,0,20,14],bottle:[24,34,0,4,4],root:[104,56,0,14,10],poop:[28,27,0,4,4],
+ squirrel:[84,37,0,10,8],wolf:[88,66,175,16,14],buggy:[170,131,200,28,16],skier:[90,146,95,22,12],
+ fisherman:[66,118,0,14,12],log:[170,82,75,22,14],fish:[72,82,40,12,12]};
 const LAND=[['tent',.12],['bottle',.13],['root',.12],['squirrel',.14],['wolf',.14],['poop',.13],['buggy',.10],['skier',.12]];
 const WATER=[['fisherman',.34],['log',.36],['fish',.30]];
 const BAGS=new Map();let lastK='';
@@ -214,7 +214,7 @@ function spawn(){const x=st.x+W+60;const k=pickKind(st.zone?WATER:LAND),d=OD[k];
  const o={k,w:d[0],h:d[1],vx:d[2],ix:d[3],iy:d[4],x,age:rnd(0,3),yo:0};st.obs.push(o);
  const cf=(st.zone?.4:.16);
  if(Math.random()<cf)st.pk.push({x:x+o.w/2+rnd(110,170),y:GY-rnd(58,110),got:false});
- st.nextSp=rnd(340,560)+(k==='buggy'||k==='log'?60:0)}
+ st.nextSp=rnd(340,560)+o.w*.5}
 function drawObs(o,sx){const c=ctx,im=OB[o.k];if(!im||!im.complete)return;c.save();c.translate(sx+o.w/2,GY);let bob=0,rot=0,yo=o.yo||0;
  if(o.k==='wolf'){bob=-Math.abs(Math.sin(st.t*11+o.x))*4;rot=Math.sin(st.t*11+o.x)*.035}
  else if(o.k==='buggy'){bob=Math.sin(st.t*20+o.x)*1.6;rot=Math.sin(st.t*8+o.x)*.012}
