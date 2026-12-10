@@ -164,7 +164,7 @@ function musicTick(){if(!MUS.on||!AC||muted)return;const z=!!(st&&st.zone);const
 function musicStart(){const a=ac();if(!a)return;if(!MG){MG=a.createGain();MG.gain.value=.5;LP=a.createBiquadFilter();LP.type='lowpass';LP.frequency.value=16000;MG.connect(LP);LP.connect(a.destination)}MUS.on=true;MUS.step=0;MUS.next=a.currentTime+.1;if(!MUS.tid)MUS.tid=setInterval(musicTick,60)}
 function musicStop(){MUS.on=false}
 // ---- голоса героев
-const BUILD='v23';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
+const BUILD='v24';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
 const AUD=D.va;const VB={};let vdec=false;
 function b64buf(s){const bin=atob(s),n=bin.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=bin.charCodeAt(i);return u.buffer}
 const VP={};
@@ -205,9 +205,11 @@ const OD={ // w,h,vx,ix,iy
  squirrel:[84,37,0,8,8],wolf:[100,75,175,16,16],buggy:[112,86,200,12,10],skier:[58,94,95,14,8],
  fisherman:[56,100,0,12,12],log:[112,54,75,8,12],fish:[46,52,40,8,8]};
 const LAND=[['tent',.12],['bottle',.13],['root',.12],['squirrel',.14],['wolf',.14],['poop',.13],['buggy',.10],['skier',.12]];
-let lastK='',lastK2='';
 const WATER=[['fisherman',.34],['log',.36],['fish',.30]];
-function pickKind(L){let k='',n=0;do{let r=Math.random(),a=0;k=L[L.length-1][0];for(const [kk,p] of L){a+=p;if(r<a){k=kk;break}}n++}while((k===lastK||k===lastK2)&&n<8);lastK2=lastK;lastK=k;return k}
+const BAGS=new Map();let lastK='';
+function pickKind(L){let b=BAGS.get(L);if(!b){b=[];BAGS.set(L,b)}
+ if(!b.length){const a=L.map(x=>x[0]);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a[a.length-1]===lastK&&a.length>1){const j=Math.floor(Math.random()*(a.length-1));[a[a.length-1],a[j]]=[a[j],a[a.length-1]]}b.push(...a)}
+ const k=b.pop();lastK=k;return k}
 function spawn(){const x=st.x+W+60;const k=pickKind(st.zone?WATER:LAND),d=OD[k];
  const o={k,w:d[0],h:d[1],vx:d[2],ix:d[3],iy:d[4],x,age:rnd(0,3),yo:0};st.obs.push(o);
  const cf=(st.zone?.4:.16);
