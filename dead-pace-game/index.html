@@ -93,7 +93,7 @@ function saveRec(v){try{localStorage.setItem('dprec',String(v))}catch(e){}}
 let pickId='vanya';
 function buildMenu(){const p=$('pick');p.innerHTML='';for(const k of ORDER){const c=CH[k];const d=document.createElement('div');d.className='card'+(k===pickId?' on':'');
  d.innerHTML=`<i style="background-image:url(${HR[k].url.stand})"></i><b>${c.name}</b><small>${c.desc}</small>`;
- d.onclick=()=>{unlock();pickId=k;buildMenu();if(!muted){sfx.pick(k);voiceReady('pick',chooseKey('pick'),pickId,25)}};p.appendChild(d)}
+ d.onclick=()=>{unlock();pickId=k;buildMenu();if(!muted){sfx.pick(k);voiceReady('pick',PICKK[pickId]||chooseKey('pick'),pickId,25)}};p.appendChild(d)}
  $('rec').textContent=rec?('РЕКОРД: '+rec+' ОЧК.'):''}
 const later2=(f,t)=>setTimeout(f,t);
 // ---- фон
@@ -164,12 +164,14 @@ function musicTick(){if(!MUS.on||!AC||muted)return;const z=!!(st&&st.zone);const
 function musicStart(){const a=ac();if(!a)return;if(!MG){MG=a.createGain();MG.gain.value=.5;LP=a.createBiquadFilter();LP.type='lowpass';LP.frequency.value=16000;MG.connect(LP);LP.connect(a.destination)}MUS.on=true;MUS.step=0;MUS.next=a.currentTime+.1;if(!MUS.tid)MUS.tid=setInterval(musicTick,60)}
 function musicStop(){MUS.on=false}
 // ---- голоса героев
+const BUILD='v17';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
 const AUD=D.va;const VB={};let vdec=false;
 function b64buf(s){const bin=atob(s),n=bin.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=bin.charCodeAt(i);return u.buffer}
 function decodeVoices(){if(vdec)return;const a=AC;if(!a)return;vdec=true;
  for(const h in AUD){VB[h]={};for(const e in AUD[h]){try{const ab=b64buf(AUD[h][e]);const ok=b=>{VB[h][e]=b};const p=a.decodeAudioData(ab,ok,()=>{});if(p&&p.then)p.then(ok).catch(()=>{})}catch(err){}}}}
 let lastV=0,curA=null,curS=null;
 const VK={};
+const PICKK={vanya:'ford2',leha:'pick2',max:'bonus2',tema:'bonus'};
 function voiceReady(ev,k,id,n){if(pickId!==id)return;const b=(VB[id]||{})[k];if(b||n<=0||!AC){voice(ev,k)}else setTimeout(()=>voiceReady(ev,k,id,n-1),100)}
 const FAV={vanya:['hit2','ford2'],leha:['pick2','bonus2','ford2'],max:['pick2','bonus2','hit2'],tema:['bonus','pick2']};
 function chooseKey(ev){const a=AUD[pickId]||{};const v=[ev,ev+'2'].filter(k=>a[k]);if(!v.length)return ev;const f=(FAV[pickId]||[]);const w=v.map(k=>f.indexOf(k)>=0?4:1);let r=Math.random()*w.reduce((x,y)=>x+y,0);for(let i=0;i<v.length;i++){r-=w[i];if(r<0)return v[i]}return v[0]}
