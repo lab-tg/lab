@@ -170,7 +170,8 @@ function decodeVoices(){if(vdec)return;const a=AC;if(!a)return;vdec=true;
  for(const h in AUD){VB[h]={};for(const e in AUD[h]){try{const ab=b64buf(AUD[h][e]);const ok=b=>{VB[h][e]=b};const p=a.decodeAudioData(ab,ok,()=>{});if(p&&p.then)p.then(ok).catch(()=>{})}catch(err){}}}}
 let lastV=0,curA=null,curS=null;
 const VK={};
-function chooseKey(ev){const a=AUD[pickId]||{};const v=[ev,ev+'2'].filter(k=>a[k]);return v.length?v[Math.floor(Math.random()*v.length)]:ev}
+const FAV={vanya:['hit2','ford2'],leha:['pick2','bonus2','ford2'],max:['pick2','bonus2','hit2'],tema:['bonus','pick2']};
+function chooseKey(ev){const a=AUD[pickId]||{};const v=[ev,ev+'2'].filter(k=>a[k]);if(!v.length)return ev;const f=(FAV[pickId]||[]);const w=v.map(k=>f.indexOf(k)>=0?4:1);let r=Math.random()*w.reduce((x,y)=>x+y,0);for(let i=0;i<v.length;i++){r-=w[i];if(r<0)return v[i]}return v[0]}
 function voice(ev,key){if(muted)return;const now=Date.now();if(now-lastV<1500&&ev!=='win'&&ev!=='lose'&&ev!=='pick')return;
  const k=key||chooseKey(ev);VK[ev]=k;const b64=(AUD[pickId]||{})[k];if(!b64)return;lastV=now;
  try{if(curS){try{curS.stop()}catch(e){}curS=null}if(curA){curA.pause();curA=null}}catch(e){}
