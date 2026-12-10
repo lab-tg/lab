@@ -164,7 +164,7 @@ function musicTick(){if(!MUS.on||!AC||muted)return;const z=!!(st&&st.zone);const
 function musicStart(){const a=ac();if(!a)return;if(!MG){MG=a.createGain();MG.gain.value=.5;LP=a.createBiquadFilter();LP.type='lowpass';LP.frequency.value=16000;MG.connect(LP);LP.connect(a.destination)}MUS.on=true;MUS.step=0;MUS.next=a.currentTime+.1;if(!MUS.tid)MUS.tid=setInterval(musicTick,60)}
 function musicStop(){MUS.on=false}
 // ---- голоса героев
-const BUILD='v19';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
+const BUILD='v20';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
 const AUD=D.va;const VB={};let vdec=false;
 function b64buf(s){const bin=atob(s),n=bin.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=bin.charCodeAt(i);return u.buffer}
 const VP={};
@@ -172,6 +172,7 @@ function decodeOne(h,k){const id=h+'|'+k;if(VP[id])return VP[id];return VP[id]=n
 async function decodeVoices(){if(vdec)return;if(!AC)return;vdec=true;const order=[pickId].concat(Object.keys(AUD).filter(x=>x!==pickId));for(const h of order)for(const k in AUD[h])await decodeOne(h,k)}
 let lastV=0,curA=null,curS=null;
 const VK={};
+(function(){const e=document.createElement('div');e.style.cssText='position:fixed;left:6px;bottom:4px;z-index:99;font:10px monospace;color:#8fa;opacity:.8;pointer-events:none';document.body.appendChild(e);setInterval(()=>{let n=0;for(const h in VB)n+=Object.keys(VB[h]).length;e.textContent=BUILD+' '+(AC?AC.state:'нет')+' '+pickId+' '+((VB[pickId]&&Object.keys(VB[pickId]).length)||0)+'/'+n+(window.__lastErr?' '+window.__lastErr:'')},500)})();
 const PICKK={vanya:'ford2',leha:'pick2',max:'bonus2',tema:'bonus'};
 function voiceReady(ev,k,id,n){if(pickId!==id)return;if(!AC){voice(ev,k);return}decodeOne(id,k).then(()=>{if(pickId===id)voice(ev,k)})}
 const FAV={vanya:['hit2','ford2'],leha:['pick2','bonus2','ford2'],max:['pick2','bonus2','hit2'],tema:['bonus','pick2']};
