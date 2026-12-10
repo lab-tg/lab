@@ -93,7 +93,7 @@ function saveRec(v){try{localStorage.setItem('dprec',String(v))}catch(e){}}
 let pickId='vanya';
 function buildMenu(){const p=$('pick');p.innerHTML='';for(const k of ORDER){const c=CH[k];const d=document.createElement('div');d.className='card'+(k===pickId?' on':'');
  d.innerHTML=`<i style="background-image:url(${HR[k].url.stand})"></i><b>${c.name}</b><small>${c.desc}</small>`;
- d.onclick=()=>{unlock();pickId=k;buildMenu();if(!muted){sfx.pick(k);later2(()=>voice('pick'),120)}};p.appendChild(d)}
+ d.onclick=()=>{unlock();pickId=k;buildMenu();if(!muted){sfx.pick(k);voiceReady('pick',chooseKey('pick'),pickId,25)}};p.appendChild(d)}
  $('rec').textContent=rec?('РЕКОРД: '+rec+' ОЧК.'):''}
 const later2=(f,t)=>setTimeout(f,t);
 // ---- фон
@@ -170,6 +170,7 @@ function decodeVoices(){if(vdec)return;const a=AC;if(!a)return;vdec=true;
  for(const h in AUD){VB[h]={};for(const e in AUD[h]){try{const ab=b64buf(AUD[h][e]);const ok=b=>{VB[h][e]=b};const p=a.decodeAudioData(ab,ok,()=>{});if(p&&p.then)p.then(ok).catch(()=>{})}catch(err){}}}}
 let lastV=0,curA=null,curS=null;
 const VK={};
+function voiceReady(ev,k,id,n){if(pickId!==id)return;const b=(VB[id]||{})[k];if(b||n<=0||!AC){voice(ev,k)}else setTimeout(()=>voiceReady(ev,k,id,n-1),100)}
 const FAV={vanya:['hit2','ford2'],leha:['pick2','bonus2','ford2'],max:['pick2','bonus2','hit2'],tema:['bonus','pick2']};
 function chooseKey(ev){const a=AUD[pickId]||{};const v=[ev,ev+'2'].filter(k=>a[k]);if(!v.length)return ev;const f=(FAV[pickId]||[]);const w=v.map(k=>f.indexOf(k)>=0?4:1);let r=Math.random()*w.reduce((x,y)=>x+y,0);for(let i=0;i<v.length;i++){r-=w[i];if(r<0)return v[i]}return v[0]}
 function voice(ev,key){if(muted)return;const now=Date.now();if(now-lastV<1500&&ev!=='win'&&ev!=='lose'&&ev!=='pick')return;
