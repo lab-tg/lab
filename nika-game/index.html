@@ -10,7 +10,7 @@
 html,body{margin:0;height:100%;width:100%;position:fixed;left:0;top:0;overscroll-behavior:none;-webkit-touch-callout:none;background:#080b14;overflow:hidden;font-family:"Arial Black",Impact,Arial,sans-serif;touch-action:manipulation}
 #game{touch-action:none;-webkit-touch-callout:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:#101830}
 canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-.ov{position:absolute;left:0;top:0;width:100%;height:100%;display:none}
+.ov{position:absolute;left:0;top:0;width:100%;height:100%;padding-top:var(--st,0px);display:none}#hud{top:var(--st,0px);height:calc(100% - var(--st,0px));padding-top:0}#pr{position:fixed;left:-9px;top:0;width:1px;height:100vh;padding-top:env(safe-area-inset-top);box-sizing:content-box;visibility:hidden;pointer-events:none}
 .ttl{color:#EEF2F7;-webkit-text-stroke:.05em #0b0f1c;paint-order:stroke fill;text-shadow:0 .06em 0 rgba(0,0,0,.35);text-align:center;font-weight:900;line-height:1.05}
 .wt{color:#fff;-webkit-text-stroke:.14em #0b0f1c;paint-order:stroke fill;font-weight:900;text-align:center}
 #hud{pointer-events:none}
@@ -36,7 +36,7 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .card i{display:block;width:100%;height:6.4em;background-repeat:no-repeat;background-position:center bottom;background-size:contain}
 .card b{display:block;margin-top:6%;font-size:.78em}.card small{display:block;font:700 .52em/1.2 Arial;margin-top:5%;color:#b4bedb;min-height:3.7em}
 </style></head><body>
-<div id="game">
+<div id="pr"></div><div id="game">
 <canvas id="cv" width="720" height="1280"></canvas>
 <div id="flash"></div>
 <div class="ov" id="hud"><div id="bar"><div id="barf"></div></div><div id="bart">ДО ЗВОНКА</div><div id="prog"><div id="progf"></div></div><div id="sc" class="wt"></div><div id="extra" class="wt"></div></div>
@@ -72,7 +72,7 @@ document.getElementById('logo').src=HR.nika.url.stand;
 const W=360,PX=84,DH=165;let H=640,GY=520,E=0;
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),game=document.getElementById('game');
 ctx.setTransform(2,0,0,2,0,0);
-let S=1;function fit(){const w=innerWidth,h=innerHeight;let gw,gh;if(h/w>=16/9){gw=w;gh=h}else{gw=h*9/16;gh=h}game.style.width=gw+'px';game.style.height=gh+'px';S=gw/360;game.style.fontSize=(gw/360*18)+'px';const nh=Math.max(640,Math.round(360*gh/gw));if(nh!==H){H=nh;E=H-640;GY=520+E;cv.height=H*2;ctx.setTransform(2,0,0,2,0,0)}}
+let S=1;function fit(){const pr=document.getElementById('pr');const w=innerWidth,h=Math.max(innerHeight,pr.offsetHeight-(parseFloat(getComputedStyle(pr).paddingTop)||0),document.documentElement.clientHeight);const sat=parseFloat(getComputedStyle(pr).paddingTop)||0;let gw,gh;if(h/w>=16/9){gw=w;gh=h}else{gw=h*9/16;gh=h}game.style.width=gw+'px';game.style.height=gh+'px';S=gw/360;game.style.fontSize=(gw/360*18)+'px';game.style.setProperty('--st',(sat+4)+'px');const nh=Math.max(640,Math.round(360*gh/gw));if(nh!==H){H=nh;E=H-640;GY=520+E;cv.height=H*2;ctx.setTransform(2,0,0,2,0,0)}}
 addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));fit();
 document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('dblclick',e=>e.preventDefault());
 const $=id=>document.getElementById(id);
@@ -141,7 +141,7 @@ function musicTick(){if(!MUS.on||!AC||muted)return;const z=!!(st&&st.zone);const
 function musicStart(){const a=ac();if(!a)return;if(!MG){MG=a.createGain();MG.gain.value=.5;LP=a.createBiquadFilter();LP.type='lowpass';LP.frequency.value=16000;MG.connect(LP);LP.connect(a.destination)}MUS.on=true;MUS.step=0;MUS.next=a.currentTime+.1;if(!MUS.tid)MUS.tid=setInterval(musicTick,60)}
 function musicStop(){MUS.on=false}
 // ---- голоса героев
-const BUILD='v4';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
+const BUILD='v5';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
 const AUD=D.va;const VB={};let vdec=false;
 function b64buf(s){const bin=atob(s),n=bin.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=bin.charCodeAt(i);return u.buffer}
 const VP={};
