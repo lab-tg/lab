@@ -51,7 +51,7 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
  <div style="text-align:center;margin-top:5%"><span class="btn red" id="go">БЕЖАТЬ</span></div>
  <div class="wt" id="how" style="margin-top:4%;font-size:.68em;line-height:1.4;-webkit-text-stroke:.18em #0b0f1c">Тап: прыжок. Держишь: выше.<br>Гель возвращает дыхалку.</div>
  <div class="wt" id="rec" style="margin-top:2%;font-size:.8em"></div>
- <div class="ttl" style="position:absolute;left:0;right:0;bottom:3%;font-size:1.1em">Dead Pace.</div>
+ <div class="ttl" style="position:absolute;left:0;right:0;bottom:3%;font-size:1.1em">Dead Pace</div>
 </div>
 <div class="ov" id="end" style="background:rgba(8,12,24,.86);padding:10% 6%">
  <div class="ttl" id="et" style="margin-top:8%"></div>
@@ -164,7 +164,7 @@ function musicTick(){if(!MUS.on||!AC||muted)return;const z=!!(st&&st.zone);const
 function musicStart(){const a=ac();if(!a)return;if(!MG){MG=a.createGain();MG.gain.value=.5;LP=a.createBiquadFilter();LP.type='lowpass';LP.frequency.value=16000;MG.connect(LP);LP.connect(a.destination)}MUS.on=true;MUS.step=0;MUS.next=a.currentTime+.1;if(!MUS.tid)MUS.tid=setInterval(musicTick,60)}
 function musicStop(){MUS.on=false}
 // ---- голоса героев
-const BUILD='v28';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
+const BUILD='v29';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
 const AUD=D.va;const VB={};let vdec=false;
 function b64buf(s){const bin=atob(s),n=bin.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=bin.charCodeAt(i);return u.buffer}
 const VP={};
