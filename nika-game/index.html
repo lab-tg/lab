@@ -98,7 +98,7 @@ function newGame(){runId++;$('sign').style.display='none';const c=CH[pickId];
  $('end').style.display='none';$('menu').style.display='none';$('hud').style.display='block';$('mute').style.display='block';$('mute').textContent=muted?'🔇':'🔊';
  $('bar').classList.remove('zn');$('bart').textContent='ДО ЗВОНКА';
  $('extra').innerHTML='';
- mode='play';musicStart();hideBub();later(500,()=>{const k=chooseKey('pick');voice('pick',k);say(TX[pickId][k],1.6)})}
+ mode='play';musicStart();hideBub();{const k=chooseKey('pick');voice('pick',k);later(250,()=>say(TX[pickId][k],1.6))}}
 // ---- звук (синтез)
 let AC=null,muted=false;try{muted=localStorage.getItem('nkmute')==='1'}catch(e){}
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}try{if(AC&&AC.state==='suspended')AC.resume()}catch(e){}return AC}
@@ -141,12 +141,12 @@ function musicTick(){if(!MUS.on||!AC||muted)return;const z=!!(st&&st.zone);const
 function musicStart(){const a=ac();if(!a)return;if(!MG){MG=a.createGain();MG.gain.value=.5;LP=a.createBiquadFilter();LP.type='lowpass';LP.frequency.value=16000;MG.connect(LP);LP.connect(a.destination)}MUS.on=true;MUS.step=0;MUS.next=a.currentTime+.1;if(!MUS.tid)MUS.tid=setInterval(musicTick,60)}
 function musicStop(){MUS.on=false}
 // ---- голоса героев
-const BUILD='v2';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
+const BUILD='v3';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
 const AUD=D.va;const VB={};let vdec=false;
 function b64buf(s){const bin=atob(s),n=bin.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=bin.charCodeAt(i);return u.buffer}
 const VP={};
 function decodeOne(h,k){const id=h+'|'+k;if(VP[id])return VP[id];return VP[id]=new Promise(res=>{const a=AC;if(!a){delete VP[id];return res(null)}let done=false;const ok=b=>{if(done)return;done=true;(VB[h]=VB[h]||{})[k]=b;res(b)};const no=()=>{if(done)return;done=true;delete VP[id];res(null)};try{const p=a.decodeAudioData(b64buf(AUD[h][k]),ok,no);if(p&&p.then)p.then(ok,no)}catch(e){no()}})}
-async function decodeVoices(){if(vdec)return;if(!AC)return;vdec=true;const order=[pickId].concat(Object.keys(AUD).filter(x=>x!==pickId));for(const h of order)for(const k in AUD[h])await decodeOne(h,k)}
+async function decodeVoices(){if(vdec)return;if(!AC)return;vdec=true;const order=[pickId].concat(Object.keys(AUD).filter(x=>x!==pickId));for(const h of order){const ks=Object.keys(AUD[h]).sort((a,b)=>(a.indexOf('pick')===0?0:1)-(b.indexOf('pick')===0?0:1));for(const k of ks)await decodeOne(h,k)}}
 let lastV=0,curA=null,curS=null;
 const VK={};
 const PICKK={vanya:'ford2',leha:'pick2',max:'bonus3',tema:'bonus'};
@@ -247,7 +247,7 @@ function update(dt){const s=st;
    if(hb.x1>ox0&&hb.x0<ox1&&hb.y1>oy0&&hb.y0<oy1){s.pat-=20;sfx.hit();const hk=chooseKey('hit');later(350,()=>voice('hit',hk));say(TX[s.id][hk],1.5);s.blink=1.3;s.hitFlash=.35;s.hit=1;shake=.25;o.done=true;s.fx.push({x:PX,y:GY-s.y-150,t:0,txt:'-20',col:'#ff5a6e'})}}});
  s.obs=s.obs.filter(o=>o.sx>-160);
  s.pk.forEach(p=>{p.sx=PX+(p.x-s.x);if(!p.got&&Math.abs(p.sx-PX)<26&&Math.abs(p.y-(GY-s.y-78))<62){p.got=true;sfx.gel();
-      const bk=chooseKey('bonus');later(500,()=>voice('bonus',bk));say(TX[s.id][bk],1.2);s.pat=Math.min(100,s.pat+12);s.gelN++;s.fx.push({x:PX,y:GY-s.y-150,t:0,txt:'+12',col:'#7dff9a'})}});
+      const bk=p.t==='bun'?'bonus':'bonus2';later(300,()=>voice('bonus',bk));say(TX[s.id][bk],1.2);s.pat=Math.min(100,s.pat+12);s.gelN++;s.fx.push({x:PX,y:GY-s.y-150,t:0,txt:'+12',col:'#7dff9a'})}});
  s.pk=s.pk.filter(p=>p.sx>-40&&!p.got);
  s.fx.forEach(f=>f.t+=dt);s.fx=s.fx.filter(f=>f.t<.9);
  s.pat=Math.min(100,s.pat);
