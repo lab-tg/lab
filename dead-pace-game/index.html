@@ -48,6 +48,7 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
  <div class="wt" id="gt" style="margin-top:2%;font-size:1.05em;letter-spacing:.12em">GAME</div>
  <div class="wt" id="ms" style="margin-top:4%;line-height:1.3;font-size:.82em">Домодедово. Зима. Лес.<br>Добеги до финиша.</div>
  <div class="pick" id="pick"></div>
+ <div id="xrow" style="text-align:center;margin-top:3%;display:none"><span class="btn" id="xbtn" style="font-size:.72em;padding:.5em 1.1em"></span></div>
  <div style="text-align:center;margin-top:5%"><span class="btn red" id="go">БЕЖАТЬ</span></div>
  <div class="wt" id="how" style="margin-top:4%;font-size:.68em;line-height:1.4;-webkit-text-stroke:.18em #0b0f1c">Тап: прыжок. Держишь: выше.<br>Гель возвращает дыхалку.</div>
  <div class="wt" id="rec" style="margin-top:2%;font-size:.8em"></div>
@@ -67,13 +68,17 @@ const CH={
  vanya:{name:'ВАНЯ',desc:'Тренер по безумию',jump:.95,speed:1.15},
  leha:{name:'ЛЕХА',desc:'Репер (МС) от бега',jump:1.18,speed:1},
  max:{name:'МАКС',desc:'Руководитель отдела эстетики',jump:1.22,speed:.88},
- tema:{name:'ТЁМА',desc:'Инженерный директор',jump:1.12,speed:.88}};
-const ORDER=['vanya','leha','max','tema'];
+ tema:{name:'ТЁМА',desc:'Инженерный директор',jump:1.12,speed:.88},
+ mich:{name:'МИЧ',desc:'Русский хастлер',jump:1.1,speed:1.0}};
+const MAIN=['vanya','leha','max','tema'];
+const EXTRA=['mich'].filter(k=>D.hero[k+'_stand']);
+const ORDER=MAIN.concat(EXTRA);let view='main',lastMain='vanya';
 const TX={
  vanya:{pick:'Поехали, снимаю',bonus:'Это кино',hit:'Блять, тебе бы тренера',hit2:'Бляяя',ford:'Ебашим!',ford2:'Это безумие',win:'Записано',lose:'Тебе бы тренера'},
  leha:{pick:'Погнали',pick2:'Шухляем',bonus:'О, вкусно',bonus2:'Мама, я хочу комбо',hit:'Да ладно',ford:'Мокрые носки',ford2:'Я люблю реп',win:'Легко',lose:'Это не мой темп'},
  max:{pick:'Стоп, кадр!',pick2:'Эстетик пауэр',bonus:'Ммм-аааах',bonus2:'Красота',bonus3:'Ааааау',hit:'Я заебался!',hit2:'Кринж',ford:'Я заебался...',win:'Скину фотки в чат',lose:'Я заебался. Серьезно'},
- tema:{pick:'Бырлык тыдым',pick2:'Тыр-пыр, шлеп',bonus:'99 по гей метру',bonus2:'Ням-бряк, ух',hit:'Мерзость',ford:'Фу, слякоть',win:'Хрюмс-дрюмс, ляпа-тыр',lose:'Ыыы, пшлык'}};
+ tema:{pick:'Бырлык тыдым',pick2:'Тыр-пыр, шлеп',bonus:'99 по гей метру',bonus2:'Ням-бряк, ух',hit:'Мерзость',ford:'Фу, слякоть',win:'Хрюмс-дрюмс, ляпа-тыр',lose:'Ыыы, пшлык'},
+ mich:{pick:'Поехали',bonus:'Есть!',hit:'Ауч',ford:'Холодно',win:'Финиш мой',lose:'Не мой день'}};
 const HR={};
 for(const k of ORDER){const m=D.hero[k+'_meta'];HR[k]={m,img:{},url:{}};for(const f of ['stand','jump','hit']){HR[k].url[f]='data:image/webp;base64,'+D.hero[k+'_'+f];HR[k].img[f]=load(HR[k].url[f])}}
 const OB={};for(const k in D.obj)OB[k]=load('data:image/webp;base64,'+D.obj[k]);
@@ -91,10 +96,12 @@ let rec=0;try{rec=+localStorage.getItem('dprec')||0}catch(e){}
 function saveRec(v){try{localStorage.setItem('dprec',String(v))}catch(e){}}
 // ---- меню
 let pickId='vanya';
-function buildMenu(){const p=$('pick');p.innerHTML='';for(const k of ORDER){const c=CH[k];const d=document.createElement('div');d.className='card'+(k===pickId?' on':'');
+function buildMenu(){const p=$('pick');p.innerHTML='';for(const k of (view==='main'?MAIN:EXTRA)){const c=CH[k];const d=document.createElement('div');d.className='card'+(k===pickId?' on':'');
  d.innerHTML=`<i style="background-image:url(${HR[k].url.stand})"></i><b>${c.name}</b><small>${c.desc}</small>`;
  d.onclick=()=>{unlock();pickId=k;buildMenu();if(!muted){sfx.pick(k);voiceReady('pick',PICKK[pickId]||chooseKey('pick'),pickId,25)}};p.appendChild(d)}
+ const xr=$('xrow');if(EXTRA.length){xr.style.display='block';$('xbtn').textContent=view==='main'?'ДОПОЛНИТЕЛЬНЫЕ ПЕРСОНАЖИ':'НАЗАД'}else xr.style.display='none';
  $('rec').textContent=rec?('РЕКОРД: '+rec+' ОЧК.'):''}
+$('xbtn').onclick=()=>{unlock();if(view==='main'){lastMain=pickId;view='extra';pickId=EXTRA[0]}else{view='main';pickId=MAIN.indexOf(lastMain)>=0?lastMain:MAIN[0]}buildMenu()};
 const later2=(f,t)=>setTimeout(f,t);
 // ---- фон
 function mk(w,h,fn){const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const x=c.getContext('2d');x.scale(2,2);fn(x);return c}
@@ -121,7 +128,7 @@ function newGame(){runId++;$('sign').style.display='none';const c=CH[pickId];
  $('end').style.display='none';$('menu').style.display='none';$('hud').style.display='block';$('mute').style.display='block';$('mute').textContent=muted?'🔇':'🔊';
  $('bar').classList.remove('zn');$('bart').textContent='ДЫХАЛКА';
  $('extra').innerHTML=pickId==='vanya'?'<span class="rec">●</span> REC':'';
- mode='play';musicStart();hideBub();later(500,()=>say(TX[pickId][VK.pick&&AUD[pickId][VK.pick]?VK.pick:'pick'],1.6))}
+ mode='play';musicStart();hideBub();later(500,()=>say(TX[pickId][VK.pick&&(AUD[pickId]||{})[VK.pick]?VK.pick:'pick'],1.6))}
 // ---- звук (синтез)
 let AC=null,muted=false;try{muted=localStorage.getItem('dpmute')==='1'}catch(e){}
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}try{if(AC&&AC.state==='suspended')AC.resume()}catch(e){}return AC}
