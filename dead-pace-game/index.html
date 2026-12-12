@@ -44,15 +44,15 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 <div id="mute" style="position:absolute;right:3%;top:8%;font-size:1.5em;line-height:1;padding:.2em .3em;cursor:pointer;display:none">🔊</div>
 <div class="ov" id="sign" style="background:rgba(6,8,16,.72)"></div>
 <div class="ov" id="menu" style="background:rgba(8,12,24,.82);padding:7% 4%">
- <div style="text-align:center;margin-top:3%"><img id="logo" alt="DEAD PACE" style="width:64%"></div>
+ <div style="text-align:center;margin-top:0"><img id="logo" alt="DEAD PACE" style="width:54%"></div>
  <div class="wt" id="gt" style="margin-top:2%;font-size:1.05em;letter-spacing:.12em">GAME</div>
- <div class="wt" id="ms" style="margin-top:4%;line-height:1.3;font-size:.82em">Домодедово. Зима. Лес.<br>Добеги до финиша.</div>
+ <div class="wt" id="ms" style="margin-top:3%;line-height:1.3;font-size:.82em">Домодедово. Зима. Лес.<br>Добеги до финиша.</div>
  <div class="pick" id="pick"></div>
- <div id="xrow" style="text-align:center;margin-top:3%;display:none"><span class="btn" id="xbtn" style="font-size:.72em;padding:.5em 1.1em"></span></div>
- <div style="text-align:center;margin-top:5%"><span class="btn red" id="go">БЕЖАТЬ</span></div>
- <div class="wt" id="how" style="margin-top:4%;font-size:.68em;line-height:1.4;-webkit-text-stroke:.18em #0b0f1c">Тап: прыжок. Держишь: выше.<br>Гель возвращает дыхалку.</div>
+ <div id="xrow" style="text-align:center;margin-top:2%;display:none"><span class="btn" id="xbtn" style="font-size:.72em;padding:.5em 1.1em"></span></div>
+ <div style="text-align:center;margin-top:3%"><span class="btn red" id="go">БЕЖАТЬ</span></div>
+ <div class="wt" id="how" style="margin-top:3%;font-size:.68em;line-height:1.4;-webkit-text-stroke:.18em #0b0f1c">Тап: прыжок. Держишь: выше.<br>Гель возвращает дыхалку.</div>
  <div class="wt" id="rec" style="margin-top:2%;font-size:.8em"></div>
- <div class="ttl" style="position:absolute;left:0;right:0;bottom:3%;font-size:1.1em">Dead Pace</div>
+ <div class="ttl" style="margin-top:2%;font-size:1em">Dead Pace</div>
 </div>
 <div class="ov" id="end" style="background:rgba(8,12,24,.86);padding:10% 6%">
  <div class="ttl" id="et" style="margin-top:8%"></div>
@@ -69,16 +69,18 @@ const CH={
  leha:{name:'ЛЕХА',desc:'Репер (МС) от бега',jump:1.18,speed:1},
  max:{name:'МАКС',desc:'Руководитель отдела эстетики',jump:1.22,speed:.88},
  tema:{name:'ТЁМА',desc:'Инженерный директор',jump:1.12,speed:.88},
- mich:{name:'МИЧ',desc:'Русский хастлер',jump:1.1,speed:1.0}};
+ mich:{name:'МИЧ',desc:'Русский хастлер',jump:1.1,speed:1.0},
+ pablo:{name:'ПАБЛО',desc:'Серый кардинал',jump:.98,speed:1.12}};
 const MAIN=['vanya','leha','max','tema'];
-const EXTRA=['mich'].filter(k=>D.hero[k+'_stand']);
+const EXTRA=['mich','pablo'].filter(k=>D.hero[k+'_stand']);
 const ORDER=MAIN.concat(EXTRA);let view='main',lastMain='vanya';
 const TX={
  vanya:{pick:'Поехали, снимаю',bonus:'Это кино',hit:'Блять, тебе бы тренера',hit2:'Бляяя',ford:'Ебашим!',ford2:'Это безумие',win:'Записано',lose:'Тебе бы тренера'},
  leha:{pick:'Погнали',pick2:'Шухляем',bonus:'О, вкусно',bonus2:'Мама, я хочу комбо',hit:'Да ладно',ford:'Мокрые носки',ford2:'Я люблю реп',win:'Легко',lose:'Это не мой темп'},
  max:{pick:'Стоп, кадр!',pick2:'Эстетик пауэр',bonus:'Ммм-аааах',bonus2:'Красота',bonus3:'Ааааау',hit:'Я заебался!',hit2:'Кринж',ford:'Я заебался...',win:'Скину фотки в чат',lose:'Я заебался. Серьезно'},
  tema:{pick:'Бырлык тыдым',pick2:'Тыр-пыр, шлеп',bonus:'99 по гей метру',bonus2:'Ням-бряк, ух',hit:'Мерзость',ford:'Фу, слякоть',win:'Хрюмс-дрюмс, ляпа-тыр',lose:'Ыыы, пшлык'},
- mich:{pick:'Поехали',bonus:'Есть!',hit:'Ауч',ford:'Холодно',win:'Финиш мой',lose:'Не мой день'}};
+ mich:{pick:'Газ',pick2:'Молоденькие',bonus:'Поцеловал',bonus2:'Ехала',hit:'Че стало',hit2:'Всмысле',ford:'Я покакала',win:'К сожалению да',win2:'К сожалению',lose:'Да же'},
+ pablo:{pick:'Газ',pick2:'Делаем делаем',bonus:'Эфиопия',bonus2:'Легкая десятка',hit:'Уф',ford:'Пиздец лютый',win:'По 3:20',lose:'Ненавижу бег'}};
 const HR={};
 for(const k of ORDER){const m=D.hero[k+'_meta'];HR[k]={m,img:{},url:{}};for(const f of ['stand','jump','hit']){HR[k].url[f]='data:image/webp;base64,'+D.hero[k+'_'+f];HR[k].img[f]=load(HR[k].url[f])}}
 const OB={};for(const k in D.obj)OB[k]=load('data:image/webp;base64,'+D.obj[k]);
@@ -171,7 +173,7 @@ function musicTick(){if(!MUS.on||!AC||muted)return;const z=!!(st&&st.zone);const
 function musicStart(){const a=ac();if(!a)return;if(!MG){MG=a.createGain();MG.gain.value=.5;LP=a.createBiquadFilter();LP.type='lowpass';LP.frequency.value=16000;MG.connect(LP);LP.connect(a.destination)}MUS.on=true;MUS.step=0;MUS.next=a.currentTime+.1;if(!MUS.tid)MUS.tid=setInterval(musicTick,60)}
 function musicStop(){MUS.on=false}
 // ---- голоса героев
-const BUILD='v30';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
+const BUILD='v31';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
 const AUD=D.va;const VB={};let vdec=false;
 function b64buf(s){const bin=atob(s),n=bin.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=bin.charCodeAt(i);return u.buffer}
 const VP={};
@@ -179,9 +181,9 @@ function decodeOne(h,k){const id=h+'|'+k;if(VP[id])return VP[id];return VP[id]=n
 async function decodeVoices(){if(vdec)return;if(!AC)return;vdec=true;const order=[pickId].concat(Object.keys(AUD).filter(x=>x!==pickId));for(const h of order)for(const k in AUD[h])await decodeOne(h,k)}
 let lastV=0,curA=null,curS=null;
 const VK={};
-const PICKK={vanya:'ford2',leha:'pick2',max:'bonus3',tema:'bonus'};
+const PICKK={vanya:'ford2',leha:'pick2',max:'bonus3',tema:'bonus',mich:'pick',pablo:'pick'};
 function voiceReady(ev,k,id,n){if(pickId!==id)return;if(!AC){voice(ev,k);return}decodeOne(id,k).then(()=>{if(pickId===id)voice(ev,k)})}
-const FAV={vanya:['hit2','ford2'],leha:['pick2','bonus2','ford2'],max:['pick2','bonus2','hit2','bonus3'],tema:['bonus','pick2']};
+const FAV={vanya:['hit2','ford2'],leha:['pick2','bonus2','ford2'],max:['pick2','bonus2','hit2','bonus3'],tema:['bonus','pick2'],mich:['pick','pick2','bonus','bonus2','hit','hit2','ford','win','win2','lose'],pablo:['pick','pick2','bonus','bonus2','hit','ford','win','lose']};
 function chooseKey(ev){const a=AUD[pickId]||{};const v=[ev,ev+'2',ev+'3'].filter(k=>a[k]);if(!v.length)return ev;const f=(FAV[pickId]||[]);const w=v.map(k=>f.indexOf(k)>=0?4:1);let r=Math.random()*w.reduce((x,y)=>x+y,0);for(let i=0;i<v.length;i++){r-=w[i];if(r<0)return v[i]}return v[0]}
 function voice(ev,key){if(muted)return;const now=Date.now();if(now-lastV<1500&&ev!=='win'&&ev!=='lose'&&ev!=='pick')return;
  const k=key||chooseKey(ev);VK[ev]=k;const b64=(AUD[pickId]||{})[k];if(!b64)return;lastV=now;

@@ -44,15 +44,15 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 <div id="mute" style="position:absolute;right:3%;top:8%;font-size:1.5em;line-height:1;padding:.2em .3em;cursor:pointer;display:none">🔊</div>
 <div class="ov" id="sign" style="background:rgba(6,8,16,.72)"></div>
 <div class="ov" id="menu" style="background:rgba(8,12,24,.82);padding:7% 4%">
- <div style="text-align:center;margin-top:3%"><img id="logo" alt="DEAD PACE" style="width:64%"></div>
+ <div style="text-align:center;margin-top:0"><img id="logo" alt="DEAD PACE" style="width:54%"></div>
  <div class="wt" id="gt" style="margin-top:2%;font-size:1.05em;letter-spacing:.12em">GAME</div>
- <div class="wt" id="ms" style="margin-top:4%;line-height:1.3;font-size:.82em">Домодедово. Зима. Лес.<br>Добеги до финиша.</div>
+ <div class="wt" id="ms" style="margin-top:3%;line-height:1.3;font-size:.82em">Домодедово. Зима. Лес.<br>Добеги до финиша.</div>
  <div class="pick" id="pick"></div>
- <div id="xrow" style="text-align:center;margin-top:3%;display:none"><span class="btn" id="xbtn" style="font-size:.72em;padding:.5em 1.1em"></span></div>
- <div style="text-align:center;margin-top:5%"><span class="btn red" id="go">БЕЖАТЬ</span></div>
- <div class="wt" id="how" style="margin-top:4%;font-size:.68em;line-height:1.4;-webkit-text-stroke:.18em #0b0f1c">Тап: прыжок. Держишь: выше.<br>Гель возвращает дыхалку.</div>
+ <div id="xrow" style="text-align:center;margin-top:2%;display:none"><span class="btn" id="xbtn" style="font-size:.72em;padding:.5em 1.1em"></span></div>
+ <div style="text-align:center;margin-top:3%"><span class="btn red" id="go">БЕЖАТЬ</span></div>
+ <div class="wt" id="how" style="margin-top:3%;font-size:.68em;line-height:1.4;-webkit-text-stroke:.18em #0b0f1c">Тап: прыжок. Держишь: выше.<br>Гель возвращает дыхалку.</div>
  <div class="wt" id="rec" style="margin-top:2%;font-size:.8em"></div>
- <div class="ttl" style="position:absolute;left:0;right:0;bottom:3%;font-size:1.1em">Dead Pace</div>
+ <div class="ttl" style="margin-top:2%;font-size:1em">Dead Pace</div>
 </div>
 <div class="ov" id="end" style="background:rgba(8,12,24,.86);padding:10% 6%">
  <div class="ttl" id="et" style="margin-top:8%"></div>
@@ -173,7 +173,7 @@ function musicTick(){if(!MUS.on||!AC||muted)return;const z=!!(st&&st.zone);const
 function musicStart(){const a=ac();if(!a)return;if(!MG){MG=a.createGain();MG.gain.value=.5;LP=a.createBiquadFilter();LP.type='lowpass';LP.frequency.value=16000;MG.connect(LP);LP.connect(a.destination)}MUS.on=true;MUS.step=0;MUS.next=a.currentTime+.1;if(!MUS.tid)MUS.tid=setInterval(musicTick,60)}
 function musicStop(){MUS.on=false}
 // ---- голоса героев
-const BUILD='p3';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
+const BUILD='p4';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
 const AUD=D.va;const VB={};let vdec=false;
 function b64buf(s){const bin=atob(s),n=bin.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=bin.charCodeAt(i);return u.buffer}
 const VP={};
