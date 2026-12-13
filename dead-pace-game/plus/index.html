@@ -74,8 +74,8 @@ const CH={
  egor:{name:'ЕГОРКА',desc:'Главный по шаурме',jump:1.0,speed:.9},
  art:{name:'АРТЁМ',desc:'Шанхайский спринтер',jump:.98,speed:1.12},
  igor:{name:'ИГОРЬ',desc:'Батя Норды',jump:1.1,speed:1.0},
- bogdan:{name:'БОГДАН',desc:'Мороз и очки',jump:1.1,speed:1.0},
- sereg:{name:'СЕРЕГА',desc:'Яндекс и Агуша',jump:1.1,speed:1.0},
+ bogdan:{name:'БОГДАН',desc:'Спец по боеголовкам',jump:1.1,speed:1.0},
+ sereg:{name:'СЕРЕГА',desc:'Трейлраннер в стрингах',jump:1.1,speed:1.0},
  petya:{name:'ПЕТЯ',desc:'Язык на плече',jump:1.1,speed:1.0}};
 const MAIN=['vanya','leha','max','tema'];
 const EXTRA=['mich','egor','art','igor','pablo','bogdan','sereg','petya'].filter(k=>D.hero[k+'_stand']);
@@ -190,7 +190,7 @@ function musicTick(){if(!MUS.on||!AC||muted)return;const z=!!(st&&st.zone);const
 function musicStart(){const a=ac();if(!a)return;if(!MG){MG=a.createGain();MG.gain.value=.5;LP=a.createBiquadFilter();LP.type='lowpass';LP.frequency.value=16000;MG.connect(LP);LP.connect(a.destination)}MUS.on=true;MUS.step=0;MUS.next=a.currentTime+.1;if(!MUS.tid)MUS.tid=setInterval(musicTick,60)}
 function musicStop(){MUS.on=false}
 // ---- голоса героев
-const BUILD='p17';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
+const BUILD='p18';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
 const AUD=D.va;const VB={};let vdec=false;
 function b64buf(s){const bin=atob(s),n=bin.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=bin.charCodeAt(i);return u.buffer}
 const VP={};
