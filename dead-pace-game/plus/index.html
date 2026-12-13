@@ -76,7 +76,7 @@ const CH={
  igor:{name:'ИГОРЬ',desc:'Батя Норды',jump:1.1,speed:1.0},
  bogdan:{name:'БОГДАН',desc:'Спец по боеголовкам',jump:1.1,speed:1.0},
  sereg:{name:'СЕРЕГА',desc:'Трейлраннер в стрингах',jump:1.1,speed:1.0},
- petya:{name:'ПЕТЯ',desc:'Язык на плече',jump:1.1,speed:1.0}};
+ petya:{name:'ПЕТЯ',desc:'Хулиган',jump:1.1,speed:1.0}};
 const MAIN=['vanya','leha','max','tema'];
 const EXTRA=['mich','egor','art','igor','pablo','bogdan','sereg','petya'].filter(k=>D.hero[k+'_stand']);
 const ORDER=MAIN.concat(EXTRA);const PAGES=[];for(let i=0;i<EXTRA.length;i+=4)PAGES.push(EXTRA.slice(i,i+4));let view='main',pg=0,lastMain='vanya';
@@ -89,7 +89,7 @@ const TX={
  pablo:{pick:'Делаем делаем',bonus:'Эфиопия',bonus2:'Легкая десятка',hit:'Уф',ford:'Пиздец лютый',win:'По 3:20',lose:'Ненавижу бег'},
  bogdan:{pick:'Вкус имеется',bonus:'Сладко',bonus2:'Ору',hit:'Хуёк',hit2:'Ауф',ford:'Пенис',win:'Скинь нюдс',lose:'Ауф'},
  sereg:{pick:'Чанган',bonus:'Нра',ford:'Блядская дорожка',win:'Генгбенг',lose:'Бляяяч'},
- petya:{},
+ petya:{pick:'Привет',bonus:'Заценил',bonus2:'Годно',hit:'Шлеп',hit2:'Ай, зараза',ford:'Мокрый вышел',win:'Вот так надо',lose:'Бывает, не мой день'},
  igor:{pick:'Хуярим на все',bonus:'Ахуенно',bonus2:'Норда секс',hit:'Сейчас бы сотку ебнуть',ford:'Я в засаде',win:'Я сияю',win2:'Я сияю',lose:'Приемлемо'},
  art:{pick:'Геймдеф',pick2:'Вэбэшка',bonus:'Пусичи',bonus2:'Ааааа',hit:'Пизда',hit2:'Бля',ford:'Ублюдски',win:'Вот это нумер',win2:'Вот это нумер',lose:'Отстой'},
  egor:{pick:'Работаем',pick2:'Опыт имеется',bonus:'Ммм, пивко',bonus2:'Шаурма, зачет',bonus3:'Кайф',hit:'Скам',ford:'Приятного',ford2:'Сексапильно',win:'Легенда',lose:'Не сходится'}};
@@ -190,7 +190,7 @@ function musicTick(){if(!MUS.on||!AC||muted)return;const z=!!(st&&st.zone);const
 function musicStart(){const a=ac();if(!a)return;if(!MG){MG=a.createGain();MG.gain.value=.5;LP=a.createBiquadFilter();LP.type='lowpass';LP.frequency.value=16000;MG.connect(LP);LP.connect(a.destination)}MUS.on=true;MUS.step=0;MUS.next=a.currentTime+.1;if(!MUS.tid)MUS.tid=setInterval(musicTick,60)}
 function musicStop(){MUS.on=false}
 // ---- голоса героев
-const BUILD='p21';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
+const BUILD='p22';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(x&&x!==BUILD&&location.search.indexOf('b='+x)<0)location.replace(location.pathname+'?b='+x)}).catch(()=>{})}catch(e){}
 const AUD=D.va;const VB={};let vdec=false;
 function b64buf(s){const bin=atob(s),n=bin.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=bin.charCodeAt(i);return u.buffer}
 const VP={};
@@ -200,7 +200,7 @@ let lastV=0,curA=null,curS=null;
 const VK={};
 const PICKK={vanya:'ford2',leha:'pick2',max:'bonus3',tema:'bonus',mich:'pick',pablo:'pick',egor:'pick',art:'pick',igor:'pick',bogdan:'pick',sereg:'pick',petya:'pick'};
 function voiceReady(ev,k,id,n){if(pickId!==id)return;if(!AC){voice(ev,k);return}decodeOne(id,k).then(()=>{if(pickId===id)voice(ev,k)})}
-const FAV={vanya:['hit2','ford2'],leha:['pick2','bonus2','ford2'],max:['pick2','bonus2','hit2','bonus3'],tema:['bonus','pick2'],mich:['pick','pick2','bonus','bonus2','hit','hit2','ford','win','win2','lose'],igor:['pick','bonus','bonus2','hit','ford','win','win2','lose'],art:['pick','pick2','bonus','bonus2','hit','hit2','ford','win','win2','lose'],egor:['pick','pick2','bonus','bonus2','bonus3','hit','ford','ford2','win','lose'],pablo:['pick','bonus','bonus2','hit','ford','win','lose'],bogdan:['pick','bonus','bonus2','hit','hit2','ford','win','lose'],sereg:['pick','bonus','ford','win','lose']};
+const FAV={vanya:['hit2','ford2'],leha:['pick2','bonus2','ford2'],max:['pick2','bonus2','hit2','bonus3'],tema:['bonus','pick2'],mich:['pick','pick2','bonus','bonus2','hit','hit2','ford','win','win2','lose'],igor:['pick','bonus','bonus2','hit','ford','win','win2','lose'],art:['pick','pick2','bonus','bonus2','hit','hit2','ford','win','win2','lose'],egor:['pick','pick2','bonus','bonus2','bonus3','hit','ford','ford2','win','lose'],pablo:['pick','bonus','bonus2','hit','ford','win','lose'],bogdan:['pick','bonus','bonus2','hit','hit2','ford','win','lose'],petya:['pick','bonus','bonus2','hit','hit2','ford','win','lose'],sereg:['pick','bonus','ford','win','lose']};
 function chooseKey(ev){const a=AUD[pickId]||{};const v=[ev,ev+'2',ev+'3'].filter(k=>a[k]);if(!v.length)return ev;const f=(FAV[pickId]||[]);const w=v.map(k=>f.indexOf(k)>=0?4:1);let r=Math.random()*w.reduce((x,y)=>x+y,0);for(let i=0;i<v.length;i++){r-=w[i];if(r<0)return v[i]}return v[0]}
 function voice(ev,key){if(muted)return;const now=Date.now();if(now-lastV<1500&&ev!=='win'&&ev!=='lose'&&ev!=='pick')return;
  const k=key||chooseKey(ev);VK[ev]=k;const b64=(AUD[pickId]||{})[k];if(!b64)return;lastV=now;
