@@ -207,7 +207,7 @@ function musicTick(){if(!MUS.on||!AC||muted)return;const z=!!(st&&st.zone);const
 function musicStart(){const a=ac();if(!a)return;if(!MG){MG=a.createGain();MG.gain.value=.5;LP=a.createBiquadFilter();LP.type='lowpass';LP.frequency.value=16000;MG.connect(LP);LP.connect(a.destination)}MUS.on=true;MUS.step=0;MUS.next=a.currentTime+.1;if(!MUS.tid)MUS.tid=setInterval(musicTick,60)}
 function musicStop(){MUS.on=false}
 // ---- голоса героев
-const BUILD='v16';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();const u=new URL(location.href);if(x&&x!==BUILD&&u.searchParams.get('b')!==x){u.searchParams.set('b',x);location.replace(u.toString())}}).catch(()=>{})}catch(e){}
+const BUILD='v17';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();const u=new URL(location.href);if(x&&x!==BUILD&&u.searchParams.get('b')!==x){u.searchParams.set('b',x);location.replace(u.toString())}}).catch(()=>{})}catch(e){}
 const AUD=D.va;const VB={};let vdec=false;
 function b64buf(s){const bin=atob(s),n=bin.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=bin.charCodeAt(i);return u.buffer}
 const VP={};
@@ -233,14 +233,19 @@ function say(text,dur){bub.textContent=text;bub.style.display='block';bub.style.
  bub.style.left='34%';bub.style.top='34%';bub.style.transform='translateX(-50%)';bubT=dur||1.6}
 function hideBub(){bub.style.display='none';bubT=0}
 // ---- знак
-function signHTML(strike){return `<svg viewBox="0 0 360 640" style="position:absolute;left:0;top:0;width:100%;height:100%"><g class="sg" style="transform-origin:180px 380px">
- <rect x="172" y="300" width="16" height="310" fill="#8a8e96" stroke="#0b0f1c" stroke-width="5"/>
- <path d="M180 80 L300 290 L60 290 Z" fill="#fff" stroke="#D62B3A" stroke-width="20" stroke-linejoin="round"/><path d="M180 80 L300 290 L60 290 Z" fill="none" stroke="#0b0f1c" stroke-width="3" stroke-linejoin="round"/>
- <rect x="168" y="140" width="24" height="84" rx="10" fill="#0b0f1c"/><circle cx="180" cy="254" r="13" fill="#0b0f1c"/>
- <rect x="30" y="318" width="300" height="130" rx="10" fill="#EEF2F7" stroke="#0b0f1c" stroke-width="6"/>
- <text x="180" y="366" text-anchor="middle" font-family="Arial Black,Impact" font-weight="900" font-size="34" fill="#0b0f1c">ВНИМАНИЕ!</text>
- <text x="180" y="424" text-anchor="middle" font-family="Arial Black,Impact" font-weight="900" font-size="44" fill="#d1458a">ЧАС ПИК</text>
- ${strike?'<path d="M40 460 L320 306" stroke="#0b0f1c" stroke-width="16" stroke-linecap="round"/><path d="M40 460 L320 306" stroke="#D62B3A" stroke-width="9" stroke-linecap="round"/>':''}</g></svg>`}
+function signHTML(strike){return `<svg viewBox="0 0 360 640" style="position:absolute;left:0;top:0;width:100%;height:100%"><g class="sg" style="transform-origin:180px 320px">
+ <rect x="36" y="186" width="300" height="300" rx="22" fill="rgba(0,0,0,.35)"/>
+ <rect x="30" y="170" width="300" height="300" rx="22" fill="#F3F0E6" stroke="#0b0f1c" stroke-width="6"/>
+ <path d="M30 192 a22 22 0 0 1 22 -22 h256 a22 22 0 0 1 22 22 v34 h-300 z" fill="#FFC93C" stroke="#0b0f1c" stroke-width="6" stroke-linejoin="round"/>
+ <text x="180" y="213" text-anchor="middle" font-family="Arial Black,Impact" font-weight="900" font-size="30" fill="#0b0f1c">ВНИМАНИЕ!</text>
+ <g fill="#0b0f1c"><circle cx="48" cy="188" r="4"/><circle cx="312" cy="188" r="4"/><circle cx="48" cy="452" r="4"/><circle cx="312" cy="452" r="4"/></g>
+ <g transform="translate(180 290)"><circle r="36" fill="#fff" stroke="#D62B3A" stroke-width="8"/>
+  <g stroke="#0b0f1c" stroke-width="6" stroke-linecap="round" fill="none"><circle cx="4" cy="-19" r="5.5" fill="#0b0f1c" stroke="none"/><path d="M2 -11 L-4 6 M2 -9 L14 -2 M2 -9 L-10 -3 M-4 6 L6 20 M-4 6 L-14 18"/></g>
+  <path d="M-25 -25 L25 25" stroke="#D62B3A" stroke-width="8" stroke-linecap="round"/></g>
+ <text x="180" y="379" text-anchor="middle" font-family="Arial Black,Impact" font-weight="900" font-size="44" fill="#0b0f1c">НЕ БЕГАТЬ</text>
+ <text x="180" y="426" text-anchor="middle" font-family="Arial Black,Impact" font-weight="900" font-size="44" fill="#D62B3A">В ТЦ!</text>
+ <text x="180" y="456" text-anchor="middle" font-family="Arial Black,Impact" font-weight="900" font-size="15" fill="#6b7288">ЧАС ПИК</text>
+ ${strike?'<path d="M40 470 L320 190" stroke="#0b0f1c" stroke-width="16" stroke-linecap="round"/><path d="M40 470 L320 190" stroke="#D62B3A" stroke-width="9" stroke-linecap="round"/>':''}</g></svg>`}
 function showCard(strike){$('sign').innerHTML=signHTML(strike);$('sign').style.display='block';st.frozen=1.15;st.cardT=0}
 // ---- препятствия
 
