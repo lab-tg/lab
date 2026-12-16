@@ -60,7 +60,7 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
   <div style="text-align:center;margin-top:8%"><span class="btn red" id="again">ЕЩЕ РАЗ</span> <span class="btn" id="tomenu">МЕНЮ</span></div>
   <div style="text-align:center;margin-top:5%"><span class="btn" id="share" style="background:#7CF3C5">ПОДЕЛИТЬСЯ</span></div>
   <div class="wt" id="toast" style="margin-top:3%;font-size:.7em;min-height:1.3em"></div>
-  <div class="wt" style="margin-top:2%;font-size:.62em;line-height:1.4">Ждем в COLIZEUM круглосуточно<br>ТЦ Капитолий, 3 этаж</div>
+  <div class="wt" style="margin-top:2%;font-size:.62em;line-height:1.4">Ждем в COLIZEUM<br>ТЦ Капитолий, 3 этаж</div>
   <div style="text-align:center;margin-top:3%"><span class="btn" id="way" style="font-size:.7em">КАК ДОБРАТЬСЯ</span> <span class="btn" id="tg" style="font-size:.7em">TELEGRAM</span></div>
 </div>
 </div>
@@ -207,7 +207,7 @@ function musicTick(){if(!MUS.on||!AC||muted)return;const z=!!(st&&st.zone);const
 function musicStart(){const a=ac();if(!a)return;if(!MG){MG=a.createGain();MG.gain.value=.5;LP=a.createBiquadFilter();LP.type='lowpass';LP.frequency.value=16000;MG.connect(LP);LP.connect(a.destination)}MUS.on=true;MUS.step=0;MUS.next=a.currentTime+.1;if(!MUS.tid)MUS.tid=setInterval(musicTick,60)}
 function musicStop(){MUS.on=false}
 // ---- голоса героев
-const BUILD='v18';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();const u=new URL(location.href);if(x&&x!==BUILD&&u.searchParams.get('b')!==x){u.searchParams.set('b',x);location.replace(u.toString())}}).catch(()=>{})}catch(e){}
+const BUILD='v19';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();const u=new URL(location.href);if(x&&x!==BUILD&&u.searchParams.get('b')!==x){u.searchParams.set('b',x);location.replace(u.toString())}}).catch(()=>{})}catch(e){}
 const AUD=D.va;const VB={};let vdec=false;
 function b64buf(s){const bin=atob(s),n=bin.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=bin.charCodeAt(i);return u.buffer}
 const VP={};
