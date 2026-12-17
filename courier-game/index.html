@@ -66,10 +66,10 @@ const D={"hero":{"lavka_stand":"UklGRqJJAABXRUJQVlA4WAoAAAAQAAAAmAAASQEAQUxQSAES
 const SZ={"snow": [135, 56], "ice": [117, 34], "kids": [156, 128], "taxi": [304, 165], "crowd": [241, 178], "tree": [85, 172], "stall": [235, 264], "gifts": [90, 96], "tang": [35, 34], "frost": [284, 165], "robot": [87, 88]};
 const load=(src)=>{const i=new Image();i.src=src;return i};
 const CH={
- lavka:{name:'ЛАВР',full:'Лавр Лавкин',jump:1.08,speed:1.0,desc:'Золотая середина:\nбежит и прыгает ровно'},
+ lavka:{name:'ЯН',full:'Ян Лавкин',jump:1.08,speed:1.0,desc:'Золотая середина:\nбежит и прыгает ровно'},
  samokat:{name:'СЭМ',full:'Сэм Окатов',jump:1.0,speed:1.1,desc:'Самый быстрый,\nно прыгает ниже всех'},
  vkus:{name:'ВИЛЛИ',full:'Вилли Вкусов',jump:1.08,speed:1.0,desc:'Надежный середнячок:\nнесет свежие продукты'},
- dodo:{name:'ДОДИК',full:'Додик Додонов',jump:1.2,speed:.92,desc:'Прыгает выше всех,\nно бежит медленнее'}};
+ dodo:{name:'ДОДИ',full:'Доди Додонов',jump:1.2,speed:.92,desc:'Прыгает выше всех,\nно бежит медленнее'}};
 const ORDER=['lavka','samokat','vkus','dodo'];
 const TX={
  lavka:{pick:'Заказ принят, погнали.',bonus:'Мандаринка, кстати.',hit:'Ай, только не заказ!',zone:'Опять ярмарка.',robot:'Брат, привет.',win:'Доставлено, с Новым годом!',lose:'Куранты, не успел.'},
@@ -188,7 +188,7 @@ function musicTick(){if(!MUS.on||!AC||muted)return;const z=!!(st&&st.zone&&mode=
 function musicStart(){const a=ac();if(!a)return;if(!MG){MG=a.createGain();MG.gain.value=.5;LP=a.createBiquadFilter();LP.type='lowpass';LP.frequency.value=9000;MG.connect(LP);LP.connect(a.destination)}if(!MUS.on){MUS.on=true;MUS.step=0;MUS.z=false;MUS.next=a.currentTime+.1}if(!MUS.tid)MUS.tid=setInterval(musicTick,60)}
 function musicStop(){MUS.on=false}
 // ---- голоса героев
-const BUILD='v5';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();const u=new URL(location.href);if(x&&x!==BUILD&&u.searchParams.get('b')!==x){u.searchParams.set('b',x);location.replace(u.toString())}}).catch(()=>{})}catch(e){}
+const BUILD='v6';try{if(/^http/.test(location.protocol))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();const u=new URL(location.href);if(x&&x!==BUILD&&u.searchParams.get('b')!==x){u.searchParams.set('b',x);location.replace(u.toString())}}).catch(()=>{})}catch(e){}
 const AUD=D.va;const VB={};let vdec=false;
 function b64buf(s){const bin=atob(s),n=bin.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=bin.charCodeAt(i);return u.buffer}
 const VP={};
