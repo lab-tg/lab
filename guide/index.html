@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Как сделать свою игру с ИИ | Paper Cut</title>
+<meta name="description" content="Пошаговый гайд: браузерная игра-бегалка за вечер, без знания кода. От идеи до ссылки, которую можно отправить друзьям.">
+<style>
+:root{--red:#E5322D;--blue:#2B59D6;--yellow:#F6C628;--green:#2EA84F;--black:#141414;--white:#FAF8F2;--paper:#F1EDE2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--black);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+.wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:0 18px 80px}
+header{padding:38px 0 8px}
+.brand{display:inline-block;background:var(--black);color:var(--white);font-weight:800;letter-spacing:.08em;font-size:12px;padding:5px 10px;transform:rotate(-1.5deg)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px 5px;margin:22px 0 6px}
+.tiles .w{display:flex;gap:5px;margin-right:10px}
+.tile{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:56px;padding:0 6px;font-weight:900;font-size:34px;line-height:1;border:3px solid var(--black);box-shadow:3px 3px 0 var(--black);text-transform:uppercase}
+.t0{background:var(--red);color:#fff}.t1{background:var(--yellow);color:var(--black)}.t2{background:var(--blue);color:#fff}.t3{background:var(--green);color:#fff}.t4{background:var(--white);color:var(--black)}.t5{background:var(--black);color:var(--white);border-color:var(--black)}
+.lead{font-size:19px;margin:20px 0 14px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.fact{background:var(--white);border:2px solid var(--black);padding:5px 11px;font-size:14px;font-weight:700;transform:rotate(-.6deg)}
+.fact:nth-child(2n){transform:rotate(.7deg)}
+.try{display:block;margin:20px 0 0;background:var(--red);color:#fff;text-decoration:none;font-weight:800;padding:14px 18px;border:3px solid var(--black);box-shadow:5px 5px 0 var(--black);text-align:center}
+.try small{display:block;font-weight:500;opacity:.92;margin-top:2px}
+nav.toc{margin:34px 0 8px;background:var(--white);border:3px solid var(--black);box-shadow:5px 5px 0 var(--yellow);padding:16px 18px}
+nav.toc h2{font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+nav.toc ol{list-style:none;counter-reset:s}
+nav.toc li{counter-increment:s;margin:4px 0}
+nav.toc a{color:var(--black);text-decoration:none;font-weight:600;display:flex;gap:10px;align-items:center}
+nav.toc a::before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:var(--black);color:var(--white);font-size:14px;font-weight:800;flex:none}
+nav.toc a:hover span{text-decoration:underline}
+.step{margin-top:46px;scroll-margin-top:14px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.num{flex:none;width:52px;height:60px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:32px;border:3px solid var(--black);box-shadow:3px 3px 0 var(--black);transform:rotate(-3deg)}
+.step:nth-of-type(7n+1) .num{background:var(--red);color:#fff}
+.step:nth-of-type(7n+2) .num{background:var(--yellow)}
+.step:nth-of-type(7n+3) .num{background:var(--blue);color:#fff}
+.step:nth-of-type(7n+4) .num{background:var(--green);color:#fff}
+.step:nth-of-type(7n+5) .num{background:var(--red);color:#fff}
+.step:nth-of-type(7n+6) .num{background:var(--yellow)}
+.step:nth-of-type(7n+0) .num{background:var(--blue);color:#fff}
+h2.t{font-size:26px;line-height:1.15;font-weight:900}
+p{margin:0 0 12px}
+ul.l{margin:0 0 14px;padding-left:0;list-style:none}
+ul.l li{position:relative;padding-left:22px;margin:7px 0}
+ul.l li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;background:var(--red);transform:rotate(12deg)}
+ul.l li:nth-child(3n+2)::before{background:var(--blue)}
+ul.l li:nth-child(3n+3)::before{background:var(--green)}
+.card{background:var(--white);border:3px solid var(--black);box-shadow:5px 5px 0 var(--black);padding:16px 18px;margin:16px 0}
+.card.y{box-shadow:5px 5px 0 var(--yellow)}.card.b{box-shadow:5px 5px 0 var(--blue)}.card.g{box-shadow:5px 5px 0 var(--green)}.card.r{box-shadow:5px 5px 0 var(--red)}
+.card h3{font-size:15px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.note{border-left:8px solid var(--yellow);background:var(--white);padding:10px 14px;margin:16px 0;font-size:16px}
+.note.warn{border-left-color:var(--red)}
+.pbox{position:relative;background:var(--black);color:var(--white);margin:14px 0;border:3px solid var(--black);box-shadow:5px 5px 0 var(--blue)}
+.pbox .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px 8px 14px;background:var(--blue);color:#fff;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.pbox pre{white-space:pre-wrap;word-wrap:break-word;font:14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:14px;max-height:none;user-select:text;-webkit-user-select:text}
+.pbox pre i{font-style:normal;background:var(--yellow);color:var(--black);padding:0 3px}
+button.cp{font:inherit;font-weight:800;font-size:13px;background:var(--yellow);color:var(--black);border:2px solid var(--black);padding:6px 12px;cursor:pointer;flex:none}
+button.cp:active{transform:translate(1px,1px)}
+button.cp.ok{background:var(--green);color:#fff}
+.done{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:700;cursor:pointer;user-select:none}
+.done input{width:24px;height:24px;accent-color:var(--green);flex:none}
+details{background:var(--white);border:3px solid var(--black);margin:10px 0;box-shadow:4px 4px 0 var(--black)}
+details summary{cursor:pointer;font-weight:800;padding:12px 16px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-weight:900;font-size:22px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details div{padding:0 16px 14px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;background:var(--white);border:3px solid var(--black)}
+th,td{border:2px solid var(--black);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--yellow)}
+.frames{display:flex;gap:10px;margin:14px 0}
+.fr{flex:1;border:3px solid var(--black);background:var(--green);color:#fff;text-align:center;padding:26px 4px 12px;font-weight:800;font-size:14px;box-shadow:3px 3px 0 var(--black);min-height:130px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.fr b{font-size:34px;line-height:1;color:var(--black)}
+footer{margin-top:60px;background:var(--black);color:var(--white);padding:26px 20px;border:3px solid var(--black);box-shadow:5px 5px 0 var(--red)}
+footer h2{font-size:22px;margin-bottom:8px}
+footer p{margin:0}
+.bar{position:sticky;top:0;z-index:5;height:8px;background:var(--white);border-bottom:2px solid var(--black)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--yellow),var(--green),var(--blue))}
+@media (min-width:600px){.tile{min-width:54px;height:68px;font-size:42px}h2.t{font-size:30px}}
+@media (max-width:380px){.tile{min-width:38px;height:50px;font-size:29px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="bar"><i id="pb"></i></div>
+<div class="wrap">
+
+<header>
+  <span class="brand">PAPER CUT | ИГРЫ И МУЛЬТИКИ</span>
+  <div class="tiles" id="title" aria-label="Сделай свою игру"></div>
+  <p class="lead">Браузерная игра-бегалка в одном файле, которая открывается по ссылке прямо в телефоне. Гайд написан для тех, кто никогда не программировал: код за вас пишет ИИ, от вас нужны идея, герой и немного терпения.</p>
+  <div class="facts">
+    <span class="fact">без знания кода</span>
+    <span class="fact">почти бесплатно</span>
+    <span class="fact">один вечер</span>
+    <span class="fact">игра по ссылке</span>
+  </div>
+  <a class="try" href="https://lab-tg.github.io/lab/courier-game/" target="_blank" rel="noopener">Посмотреть, что получится в итоге<small>новогодняя игра про курьеров, сделана по этому гайду</small></a>
+</header>
+
+<nav class="toc" aria-label="Оглавление">
+  <h2>Что внутри</h2>
+  <ol>
+    <li><a href="#s1"><span>Что понадобится</span></a></li>
+    <li><a href="#s2"><span>Идея и герой</span></a></li>
+    <li><a href="#s3"><span>Картинки и хромакей</span></a></li>
+    <li><a href="#s4"><span>Техзадание для ИИ</span></a></li>
+    <li><a href="#s5"><span>Проверка ботом</span></a></li>
+    <li><a href="#s6"><span>Публикация на GitHub Pages</span></a></li>
+    <li><a href="#s7"><span>Рилс про процесс</span></a></li>
+  </ol>
+</nav>
+
+<section class="step" id="s1">
+  <div class="sh"><div class="num">1</div><h2 class="t">Что понадобится</h2></div>
+  <p>Набор короткий. Деньги могут понадобиться только на ИИ, и про это ниже.</p>
+  <ul class="l">
+    <li><b>ИИ-ассистент</b>, который пишет код. Я делаю игры в Claude, но подойдет любой современный чат. Лучше всего, если он умеет создавать файлы и запускать код, но на крайний случай хватит и обычного: он выдаст код текстом, а вы сохраните его в файл.</li>
+    <li><b>Генератор картинок</b>, который умеет рисовать героя на ровном однотонном фоне. Я использую Nano Banana, подойдут и аналоги. Ровный фон важен для следующих шагов.</li>
+    <li><b>Аккаунт на GitHub</b>. Он бесплатный и нужен только для того, чтобы выложить игру по ссылке.</li>
+    <li><b>Телефон</b>, на котором вы будете играть и проверять результат. Игра делается именно под него.</li>
+    <li><b>Вечер времени.</b> Первая версия собирается за один заход, дальше уже полируете.</li>
+  </ul>
+  <div class="note">Все делается в вашем браузере и в чатах. Ничего устанавливать на компьютер не нужно.</div>
+  <div class="card g"><h3>Сколько это стоит</h3>
+    <p>GitHub и публикация игры по ссылке бесплатны. С ИИ сложнее: у большинства ассистентов и генераторов картинок есть бесплатный тариф, но с лимитами на сообщения и картинки. Игра с героем, тремя кадрами, фонами и десятком правок может в них упереться. Тогда остается либо ждать, пока лимит обновится, либо взять платную подписку на месяц. Условия и цены у сервисов меняются, поэтому смотрите на их сайтах.</p>
+    <p>Чтобы не тратить лимит зря, придумайте героя и препятствия заранее, на втором шаге, а в чат приходите уже с готовым описанием.</p>
+  </div>
+  <label class="done"><input type="checkbox" data-k="d1"> Все под рукой, поехали</label>
+</section>
+
+<section class="step" id="s2">
+  <div class="sh"><div class="num">2</div><h2 class="t">Идея и герой</h2></div>
+  <p>Хорошая игра-бегалка держится на одной простой мысли. Герой бежит сам, вы управляете одним пальцем: касание это прыжок, а если держать, прыжок получается выше. Ничего больше учить не надо, поэтому такую игру понимают с первой секунды, и в нее можно играть в метро.</p>
+  <p>Придумайте пять вещей. Для каждой ниже есть пример.</p>
+  <table>
+    <tr><th>Что</th><th>Пример</th></tr>
+    <tr><td><b>Герой</b></td><td>курьер в голубой куртке и с рыжей бородой</td></tr>
+    <tr><td><b>Цель забега</b></td><td>успеть с заказом до курантов</td></tr>
+    <tr><td><b>Что тикает</b></td><td>шкала времени до дедлайна; ноль значит проигрыш</td></tr>
+    <tr><td><b>Препятствия</b></td><td>5-7 штук: толпа туристов, Дед Мороз, робот-доставщик</td></tr>
+    <tr><td><b>Особый момент</b></td><td>ярмарка посреди трассы: другие препятствия, шкала тает быстрее</td></tr>
+  </table>
+  <p>Лучшие игры получаются про то, что вам знакомо: ваша работа, ваш двор, ваши друзья, ваш питомец. Игру-подарок про человека, который в ней узнает себя, дарят с удовольствием, и она запоминается сильнее любой открытки.</p>
+  <div class="card y"><h3>Три правила, чтобы не застрять</h3>
+    <ul class="l">
+      <li>Один герой в первой версии. Остальных добавите, когда основа заработает.</li>
+      <li>Герой и мир должны быть вашими. Не берите чужих персонажей, логотипы и названия брендов: игру увидят другие люди, и у каждого такого знака есть владелец.</li>
+      <li>В игре, которую увидят посторонние, никакой ругани. Смешная игра остается смешной и без нее.</li>
+    </ul>
+  </div>
+  <label class="done"><input type="checkbox" data-k="d2"> Герой, цель и препятствия записаны</label>
+</section>
+
+<section class="step" id="s3">
+  <div class="sh"><div class="num">3</div><h2 class="t">Картинки и хромакей</h2></div>
+  <p>Герою нужны три кадра: он стоит, прыгает и получает удар о препятствие. Код сам превратит их в бег, поэтому рисовать анимацию не надо.</p>
+  <div class="frames" aria-hidden="true">
+    <div class="fr"><b>1</b>стоит</div><div class="fr"><b>2</b>прыжок</div><div class="fr"><b>3</b>удар</div>
+  </div>
+  <p>Каждый кадр генерируется на <b>ровном однотонном фоне</b>, например зеленом. Это и есть хромакей: дальше ИИ в коде вырежет этот цвет, и герой останется без фона. Первым делом сделайте кадр «стоит» с таким промтом, подставив своего героя:</p>
+  <div class="pbox"><div class="ph"><span>Кадр 1: герой стоит</span><button class="cp" data-c="p1">Скопировать</button></div>
+<pre id="p1">Мультяшный герой в стиле вырезанной бумаги: <i>[КТО ОН: например, курьер в голубой куртке, с рыжей бородой и сумкой за спиной]</i>. Крупная голова, плотные темные контуры, плоские яркие цвета. На одежде нет надписей и логотипов. Герой стоит анфас в полный рост на ровном однотонном зеленом фоне, без теней, без градиентов и без предметов вокруг. Ultra-detailed, high resolution, sharp focus: высокая детализация, четкие линии, высокое разрешение, резкость.</pre></div>
+  <p>Когда первый кадр понравился, прикрепите его в этот же чат как образец и попросите остальные два. Образец нужен, чтобы герой не менял лицо и одежду:</p>
+  <div class="pbox"><div class="ph"><span>Кадры 2 и 3</span><button class="cp" data-c="p2">Скопировать</button></div>
+<pre id="p2">Это мой герой. Нарисуй его же в том же стиле, с той же одеждой и пропорциями, на таком же ровном зеленом фоне. Кадр 2: герой в прыжке, ноги подогнуты, руки подняты. Кадр 3: герой споткнулся о препятствие, зажмурился и согнулся от удара. Ultra-detailed, high resolution, sharp focus: высокая детализация, четкие линии, высокое разрешение, резкость.</pre></div>
+  <div class="card r"><h3>Грабли, на которые все наступают</h3>
+    <ul class="l">
+      <li><b>Одежда того же цвета, что и фон.</b> Зеленая куртка на зеленом фоне после вырезания станет прозрачной. Если у героя много зеленого, берите синий или другой фон, которого на нем нет.</li>
+      <li><b>Надписи на кириллице.</b> Генератор часто рисует вместо букв кракозябры. Проще всего вообще без надписей на одежде, а если надпись нужна, ИИ дорисует ее поверх в коде.</li>
+      <li><b>Блик в углу картинки.</b> Некоторые генераторы ставят туда значок-звездочку. Скажите ИИ вычистить угол, когда будет вырезать фон.</li>
+    </ul>
+  </div>
+  <p><b>Фоны улицы</b> делайте горизонтальными, несколькими кусками, и просите каждый следующий как продолжение предыдущего: левый край совпадает с правым краем прошлой картинки. Иначе в игре будут видны швы. Препятствия и бонусы рисуйте отдельными картинками на таком же однотонном фоне.</p>
+  <label class="done"><input type="checkbox" data-k="d3"> Три кадра героя и пара фонов готовы</label>
+</section>
+
+<section class="step" id="s4">
+  <div class="sh"><div class="num">4</div><h2 class="t">Техзадание для ИИ</h2></div>
+  <p>Теперь самая важная часть. ИИ пишет код хорошо, но ему нужны точные правила, иначе он придумает свои. Откройте новый чат с ассистентом, прикрепите картинки героя, препятствий и фонов, вставьте текст ниже и заполните желтые места.</p>
+  <div class="pbox"><div class="ph"><span>Техзадание на игру</span><button class="cp" data-c="p3">Скопировать</button></div>
+<pre id="p3">Сделай мобильную браузерную игру-бегалку в одном HTML-файле. Все картинки вшей прямо в файл (base64), чтобы он работал сам по себе, без сервера и без других файлов.
+
+ФОРМАТ
+Вертикальный экран телефона, поле 360x640, на экране телефона рисуй с запасом резкости. Управление одним пальцем: касание это прыжок, удержание это прыжок выше. Звук включай только после первого касания, добавь кнопку выключения звука. Лучший результат храни на устройстве (в try/catch).
+
+ИГРА
+Герой: <i>[имя и описание]</i>. Картинки героя в приложенных файлах: стоит, прыжок, удар. Фон у картинок однотонный зеленый, вырежи его хромакеем, чтобы герой остался без фона. Герой бежит сам, на экране он слева.
+Цель: <i>[что нужно сделать, например добежать до финиша за 90 секунд]</i>.
+Шкала: <i>[что тикает, например время до дедлайна; на нуле игра проиграна]</i>. Удар о препятствие отнимает часть шкалы, бонус возвращает.
+Препятствия: <i>[список из 5-7, у каждого размер относительно героя]</i>. Высокие перепрыгиваются удержанием.
+Бонусы: <i>[что собирает герой]</i>.
+Особая зона посреди трассы: <i>[что в ней меняется]</i>.
+Скорость растет к концу забега примерно на пятую часть.
+
+ЭКРАНЫ
+Меню с названием игры и кнопкой старта, рекорд, подсказка про управление. Экран победы и экран проигрыша с кнопкой «Еще раз».
+
+ЗВУК
+Музыку и звуки (прыжок, удар, бонус, победа) синтезируй прямо в коде, без аудиофайлов.
+
+ВАЖНО
+Никаких логотипов и названий реальных брендов. Никакой ругани. После сборки скажи, что именно сделано, и только потом предлагай улучшения.</pre></div>
+  <div class="note">Не ждите, что первая версия будет идеальной. Нормально, если герой прыгает не так высоко или препятствия стоят слишком густо. Это правится словами: «прыгай выше», «препятствий меньше», «бонусы попадаются чаще». Одна правка за раз, и каждый раз проверяйте результат.</div>
+  <p>Когда ассистент выдаст файл, сохраните его под именем <b>index.html</b>. Если он выдал код текстом, вставьте его целиком в пустой текстовый файл и сохраните с таким именем. Дважды нажмите на файл: игра откроется в браузере.</p>
+  <label class="done"><input type="checkbox" data-k="d4"> Первая версия открывается и бегает</label>
+</section>
+
+<section class="step" id="s5">
+  <div class="sh"><div class="num">5</div><h2 class="t">Проверка ботом</h2></div>
+  <p>Проходить свою игру сто раз руками утомительно, а ошибки любят прятаться именно в редких местах: в особой зоне, на экране победы, при повторном запуске. Поэтому попросите ассистента проверить игру автоматически, пока вы заняты другим.</p>
+  <div class="pbox"><div class="ph"><span>Запрос на проверку</span><button class="cp" data-c="p4">Скопировать</button></div>
+<pre id="p4">Проверь игру сам. Открой файл в браузере без окна, пройди меню, запусти забег и проведи бота через весь забег так, чтобы он прыгал через препятствия. Проверь победу, проигрыш и кнопку «Еще раз». Следи, чтобы в консоли браузера не было ошибок. Опиши, что нашел, и исправь то, что сломано.</pre></div>
+  <p>Если ваш ассистент не умеет запускать код, этот шаг делаете вы: пройдите игру до победы, до проигрыша и один раз специально ни разу не прыгните. Так вы увидите все экраны.</p>
+  <div class="card g"><h3>Что бот не проверит</h3>
+    <p>Звук и ощущение от игры. Откройте результат на телефоне и послушайте, не режет ли ухо музыка. Обратите внимание на звук на iPhone: он включается только после первого касания экрана, и это нормально.</p>
+  </div>
+  <label class="done"><input type="checkbox" data-k="d5"> Игра проходится без ошибок</label>
+</section>
+
+<section class="step" id="s6">
+  <div class="sh"><div class="num">6</div><h2 class="t">Публикация на GitHub Pages</h2></div>
+  <p>Теперь нужна ссылка, чтобы игра открывалась у кого угодно. Бесплатно это делает GitHub Pages. Все шаги выполняются на сайте github.com, подойдет и телефон, но с компьютера удобнее.</p>
+  <ul class="l">
+    <li>Зарегистрируйтесь на <b>github.com</b>. Имя пользователя станет частью ссылки, так что выбирайте такое, которое не жалко показать людям.</li>
+    <li>Нажмите <b>New</b> (создать репозиторий). Назовите его, например, <b>game</b>, выберите <b>Public</b> и нажмите Create.</li>
+    <li>Нажмите <b>uploading an existing file</b>, перетащите свой файл <b>index.html</b> и нажмите <b>Commit changes</b>.</li>
+    <li>Откройте <b>Settings, затем Pages</b>. В поле Branch выберите <b>main</b> и папку <b>/ (root)</b>, нажмите Save.</li>
+    <li>Подождите минуту-две и обновите страницу. Сверху появится адрес вида <b>ваше-имя.github.io/game/</b>. Это и есть ваша игра.</li>
+  </ul>
+  <div class="note warn"><b>Репозиторий публичный.</b> Все файлы в нем видны любому человеку. Не кладите туда ничего личного: фотографии, пароли, ключи, ссылки на закрытые чаты.</div>
+  <div class="card b"><h3>Как обновлять игру</h3>
+    <p>Загрузите новый файл index.html поверх старого, GitHub заменит его. Иногда телефон показывает старую версию из памяти. Тогда закройте вкладку и откройте ссылку заново, а если не помогло, добавьте к адресу хвост <b>?v=2</b>, потом <b>?v=3</b> и так далее.</p>
+    <p>Можно решить это раз и навсегда: попросите ассистента сделать автообновление, чтобы игра сама сверялась с файлом версии и перезагружалась, когда вы выложили новое.</p>
+  </div>
+  <label class="done"><input type="checkbox" data-k="d6"> Ссылка работает на телефоне</label>
+</section>
+
+<section class="step" id="s7">
+  <div class="sh"><div class="num">7</div><h2 class="t">Рилс про процесс</h2></div>
+  <p>Игру почти никто не найдет сам, ее надо показать. Лучше всего работает короткий ролик, в котором видно игру, а не рассказ о ней.</p>
+  <ul class="l">
+    <li><b>Геймплей с первой секунды.</b> Не начинайте с титров и объяснений. Пусть герой уже бежит и прыгает через препятствие.</li>
+    <li><b>15-20 секунд.</b> Хватит одного забега, в котором что-то происходит: прыжок, удар, победа.</li>
+    <li><b>Один смешной момент.</b> Люди пересылают то, что их рассмешило, а не то, что аккуратно сделано.</li>
+    <li><b>Ссылка в шапке профиля.</b> В подписи Instagram ссылка не нажимается, поэтому в конце просто напишите, что она в шапке.</li>
+    <li><b>Запись экрана.</b> Включите запись на телефоне и сыграйте. Ничего больше для ролика не нужно.</li>
+  </ul>
+  <p>Если хочется показать именно процесс, сделайте ролик «было и стало»: слева ваш набросок идеи или просто герой из генератора, справа готовая игра. Ничего объяснять не надо, картинка сама расскажет, что вы сделали за вечер.</p>
+  <label class="done"><input type="checkbox" data-k="d7"> Ролик снят и опубликован</label>
+</section>
+
+<section class="step" id="faq">
+  <div class="sh"><div class="num" style="background:var(--black);color:var(--white)">?</div><h2 class="t">Частые вопросы</h2></div>
+  <details><summary>Игра не открывается по ссылке</summary><div>Подождите пару минут после включения Pages, это нормально. Проверьте, что файл называется именно index.html, без дополнительных слов и скобок, и что репозиторий публичный.</div></details>
+  <details><summary>У героя остался кусок зеленого фона</summary><div>Скажите ассистенту, что по краям героя остался зеленый ореол, и попросите чуть расширить допуск при вырезании цвета. Если у героя есть зеленая одежда, смените цвет фона при генерации.</div></details>
+  <details><summary>Герой выглядит по-разному на разных кадрах</summary><div>Всегда загружайте первый кадр как образец при генерации остальных и пишите, что одежда и пропорции должны остаться теми же. Если не получилось, генерируйте кадр заново, это дешевле, чем править руками.</div></details>
+  <details><summary>Файл получился очень тяжелым</summary><div>Картинки в файл вшиваются целиком. Попросите ассистента сжать их в формат webp и уменьшить до нужного размера: игре хватает героя высотой в пару сотен пикселей.</div></details>
+  <details><summary>Можно ли сделать такую игру в подарок</summary><div>Можно, и это один из лучших поводов. Герой по фотографии друга, его работа, его двор и его привычки. Только согласуйте с человеком, что его лицо появится в публичной ссылке, либо не публикуйте ссылку открыто и отправьте ему файл.</div></details>
+</section>
+
+<footer>
+  <h2>Получилась игра?</h2>
+  <p>Пришлите ссылку в директ или комментарий, посмотрим вместе. Мы в Paper Cut делаем игры и мультики и рассказываем, как это устроено.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var text="Сделай свою игру".split(" "),c=0,rot=[-3,2,-1.5,3,-2,1.5,-2.5,2.5],r=0,box=document.getElementById("title");
+  text.forEach(function(w){
+    var d=document.createElement("span");d.className="w";
+    w.split("").forEach(function(ch){
+      var s=document.createElement("span");s.className="tile t"+(c%6);s.textContent=ch;
+      s.style.transform="rotate("+rot[r%rot.length]+"deg)";c++;r++;d.appendChild(s)
+    });
+    box.appendChild(d)
+  });
+  document.querySelectorAll("button.cp").forEach(function(b){
+    b.addEventListener("click",function(){
+      var el=document.getElementById(b.getAttribute("data-c")),t=el.innerText;
+      function ok(){var o=b.textContent;b.textContent="Скопировано";b.classList.add("ok");setTimeout(function(){b.textContent=o;b.classList.remove("ok")},1600)}
+      function fb(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(a)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+    })
+  });
+  document.querySelectorAll(".done input").forEach(function(i){
+    try{if(localStorage.getItem("pc_"+i.dataset.k)==="1")i.checked=true}catch(e){}
+    i.addEventListener("change",function(){try{localStorage.setItem("pc_"+i.dataset.k,i.checked?"1":"0")}catch(e){}})
+  });
+  var pb=document.getElementById("pb");
+  function sc(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;pb.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+"%"}
+  window.addEventListener("scroll",sc,{passive:true});sc()
+})();
+</script>
+</body>
+</html>
